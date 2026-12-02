@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لقطات – مسلسلات قصيرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15111d;--card:#211a2e;--line:#352b48;--tx:#f4eff9;--mut:#a79bbd;--gold:#f0bd4f;--rose:#ea4a80;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="dark"]){}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.5px}
+.logo b{color:var(--rose)}
+nav{display:flex;gap:6px;margin-inline-start:auto}
+nav button{background:none;border:0;padding:6px 12px;border-radius:20px;cursor:pointer;color:var(--mut)}
+nav button.on{background:var(--card);color:var(--tx)}
+nav .vipb{color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:none;padding:5px 16px;border-radius:20px;cursor:pointer}
+.tabs button.on{background:var(--rose);border-color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.t{cursor:pointer;position:relative}
+.poster{aspect-ratio:9/14;border-radius:14px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:10px;position:relative;overflow:hidden}
+.poster span{font-weight:900;font-size:18px;line-height:1.25;text-shadow:0 2px 12px #000a}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000b)}
+.poster span{position:relative;z-index:1}
+.vip{position:absolute;top:8px;inset-inline-start:8px;z-index:2;background:var(--gold);color:#2a1d00;font-weight:900;font-size:12px;padding:1px 9px;border-radius:10px}
+.meta{color:var(--mut);font-size:13px;margin-top:5px}
+.empty{padding:50px 16px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+.modal{position:fixed;inset:0;background:#000d;z-index:20;overflow:auto;display:none}
+.modal.on{display:block}
+.sheet{max-width:520px;margin:0 auto;background:var(--bg);min-height:100%;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.x{background:var(--card);border:0;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:18px}
+video{width:100%;max-height:68vh;background:#000;border-radius:14px;margin-top:10px}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin:14px 0}
+.ep{position:relative;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 0;cursor:pointer;text-align:center;font-weight:700}
+.ep.on{background:var(--rose);border-color:var(--rose)}
+.ep.lock{color:var(--gold)}
+.btn{background:var(--rose);border:0;padding:9px 20px;border-radius:12px;font-weight:700;cursor:pointer}
+.btn.gold{background:var(--gold);color:#2a1d00}
+.btn.ghost{background:var(--card)}
+.btn.sm{padding:3px 12px;font-size:13px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.plan.best{border-color:var(--gold)}
+.plan h3{margin:0}
+.price{font-size:32px;font-weight:900;color:var(--gold)}
+.plan ul{padding-inline-start:18px;color:var(--mut)}
+form{display:grid;gap:10px;background:var(--card);padding:16px;border-radius:14px;margin-bottom:20px}
+label{font-size:13px;color:var(--mut);display:grid;gap:3px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px;flex-wrap:wrap}
+.note{color:var(--mut);font-size:13px}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 18px;border-radius:20px;z-index:30;display:none;font-weight:700}
+h2{margin:6px 0 14px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">لقطات<b>.</b></div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db,user,assets,uid=null,isAdmin=false,titles=[],subs={},view='home',filter='all',cur=null,curEp=0,loaded=false;
+const isVip=()=>uid&&subs[uid]&&subs[uid].until>Date.now();
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+function bg(t){if(t.cover&&/^(https:|\/_blob\/)/.test(t.cover))return `url("${t.cover}")`;let h=0;for(const c of t.title||'x')h=(h*31+c.charCodeAt(0))%360;return `linear-gradient(160deg,hsl(${h},55%,32%),hsl(${(h+60)%360},60%,16%))`}
+
+async function init(){
+  render();
+  try{user=await claude.use('user');db=await claude.use('db');assets=await claude.use('assets')}catch(e){}
+  try{if(user){isAdmin=await user.canEdit();uid=await user.id()}}catch(e){}
+  if(db){
+    const to=setTimeout(()=>{loaded=true;render()},10000);
+    db.collection('titles').onSnapshot(s=>{clearTimeout(to);loaded=true;titles=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0));render()},()=>{loaded=true;render()});
+    db.collection('vip').onSnapshot(s=>{subs={};s.docs.forEach(d=>subs[d.id]=d.data());render()},()=>{});
+  }else loaded=true;
+  render();
+}
+
+function render(){
+  const n=$('#nav');
+  n.innerHTML=`<button data-v="home" class="${view==='home'?'on':''}">الرئيسية</button><button data-v="vip" class="vipb ${view==='vip'?'on':''}">${isVip()?'عضو VIP':'VIP'}</button>${isAdmin?`<button data-v="admin" class="${view==='admin'?'on':''}">لوحة التحكم</button>`:''}`;
+  n.querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
+  if(view==='admin'&&!isAdmin)view='home';
+  ({home:home,vip:vipPage,admin:admin})[view]();
+}
+
+function home(){
+  const list=titles.filter(t=>filter==='all'||t.type===filter);
+  $('#app').innerHTML=`<div class="tabs">${[['all','الكل'],['series','مسلسلات'],['movie','أفلام']].map(([k,l])=>`<button data-f="${k}" class="${filter===k?'on':''}">${l}</button>`).join('')}</div>
+  ${list.length?`<div class="grid">${list.map(t=>`<div class="t" data-id="${esc(t.id)}"><div class="poster" style='background-image:${bg(t)}'>${t.vip?'<div class="vip">VIP</div>':''}<span>${esc(t.title)}</span></div><div class="meta">${t.type==='movie'?'فيلم':(t.eps||[]).length+' حلقة'}</div></div>`).join('')}</div>`:`<div class="empty">${!loaded?'جارٍ التحميل…':'لا يوجد محتوى بعد.'+(isAdmin?' افتح لوحة التحكم وأضف أول عمل.':'')}</div>`}`;
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+  document.querySelectorAll('.t').forEach(c=>c.onclick=()=>openTitle(c.dataset.id));
+}
+
+function openTitle(id){cur=titles.find(t=>t.id===id);curEp=0;player();$('#modal').classList.add('on')}
+function closeM(){$('#modal').classList.remove('on');$('#sheet').innerHTML=''}
+function player(){
+  const t=cur,eps=t.eps||[],e=eps[curEp];
+  const locked=t.vip&&!isVip()&&curEp>=(t.free??1);
+  $('#sheet').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(t.title)}</h2><button class="x" id="cl" aria-label="إغلاق">✕</button></div>
+  ${!e?'<div class="empty" style="margin-top:12px">لم تُضف حلقات بعد.</div>':locked?`<div class="empty" style="margin-top:12px"><p>هذه الحلقة لأعضاء VIP.</p><button class="btn gold" id="go">اشترك لمشاهدة كل الحلقات</button></div>`:`<video controls playsinline autoplay src="${esc(e.url)}"></video>`}
+  <div class="eps">${eps.map((x,i)=>`<div class="ep ${i===curEp?'on':''} ${t.vip&&!isVip()&&i>=(t.free??1)?'lock':''}" data-i="${i}">${t.vip&&!isVip()&&i>=(t.free??1)?'🔒':i+1}</div>`).join('')}</div>
+  <p class="note">${esc(t.desc)}</p>`;
+  $('#cl').onclick=closeM;
+  const g=$('#go');if(g)g.onclick=()=>{closeM();view='vip';render()};
+  document.querySelectorAll('.ep').forEach(b=>b.onclick=()=>{curEp=+b.dataset.i;player()});
+}
+
+const PLANS=[{k:'m',n:'شهري',p:'9.99',d:30,f:['كل الحلقات بدون قفل','بدون إعلانات']},{k:'y',n:'سنوي',p:'79.99',d:365,f:['كل مزايا الشهري','وفّر أكثر من 30%'],best:1}];
+function vipPage(){
+  const s=uid&&subs[uid];
+  $('#app').innerHTML=`<h2>اشتراك VIP</h2>${isVip()?`<p>اشتراكك فعّال حتى <b>${new Date(s.until).toLocaleDateString('ar')}</b>.</p>`:'<p class="note">شاهد كل الحلقات المقفلة بدون حدود.</p>'}
+  <div class="plans">${PLANS.map(p=>`<div class="plan ${p.best?'best':''}"><h3>${p.n}</h3><div class="price">$${p.p}</div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn gold" data-p="${p.k}">اشترك الآن</button></div>`).join('')}</div>
+  <p class="note">وضع تجريبي: الاشتراك يُفعَّل مباشرة بدون دفع حقيقي. لدفع فعلي اربط بوابة دفع (Stripe أو غيرها) عبر خادم خاص بك.</p>`;
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>subscribe(PLANS.find(p=>p.k===b.dataset.p)));
+}
+async function subscribe(p){
+  if(!db||!uid)return toast('سجّل الدخول للاشتراك');
+  const base=isVip()?subs[uid].until:Date.now();
+  try{await db.collection('vip').doc(uid).set({until:base+p.d*864e5,plan:p.k,ts:Date.now()});toast('تم تفعيل VIP')}catch(e){toast('تعذّر الاشتراك: لا تملك صلاحية الكتابة')}
+}
+
+function admin(){
+  const vips=Object.entries(subs).filter(([,s])=>s.until>Date.now());
+  $('#app').innerHTML=`<h2>لوحة التحكم</h2>
+  <form id="f"><b>إضافة عمل جديد</b>
+    <label>العنوان<input name="title" required maxlength="80"></label>
+    <div class="row"><label style="flex:1">النوع<select name="type"><option value="series">مسلسل</option><option value="movie">فيلم</option></select></label>
+    <label style="flex:1">الحلقات المجانية<input name="free" type="number" min="0" value="1"></label></div>
+    <label>الوصف<textarea name="desc" rows="2" maxlength="400"></textarea></label>
+    <label>صورة الغلاف (ملف)<input name="coverFile" type="file" accept="image/*"></label>
+    <label class="row" style="flex-direction:row"><input type="checkbox" name="vip" style="width:auto" checked> محتوى VIP (يُقفل بعد الحلقات المجانية)</label>
+    <button class="btn" id="sv">نشر العمل</button><span class="note" id="st"></span></form>
+  <h3>الأعمال (${titles.length})</h3>
+  ${titles.map(t=>`<div class="item" data-id="${esc(t.id)}"><div><b>${esc(t.title)}</b> <span class="note">${(t.eps||[]).length} حلقة${t.vip?' • VIP':''}</span></div>
+    <div class="row"><input type="file" accept="video/*" class="vf" style="width:170px"><input class="vu" placeholder="أو رابط https لفيديو" style="width:170px"><button class="btn sm ae">إضافة حلقة</button><button class="btn ghost sm dl">حذف</button></div></div>`).join('')||'<div class="empty">لا أعمال بعد.</div>'}
+  <h3>مشتركو VIP (${vips.length})</h3>
+  ${vips.map(([id,s])=>`<div class="item"><span class="note">${esc(id.slice(0,10))}…</span><span>حتى ${new Date(s.until).toLocaleDateString('ar')}</span><button class="btn ghost sm rv" data-id="${esc(id)}">إلغاء</button></div>`).join('')||'<p class="note">لا يوجد مشتركون بعد.</p>'}
+  <p class="note">الحد الأقصى لرفع الملف الواحد 20 ميغابايت. للفيديوهات الأكبر استخدم رابط https.</p>`;
+  $('#f').onsubmit=addTitle;
+  document.querySelectorAll('.item[data-id]').forEach(it=>{
+    const id=it.dataset.id;
+    const ae=it.querySelector('.ae');if(ae)ae.onclick=()=>addEp(id,it);
+    const dl=it.querySelector('.dl');if(dl)dl.onclick=async()=>{if(confirm('حذف هذا العمل؟')){await db.collection('titles').doc(id).delete();toast('تم الحذف')}};
+  });
+  document.querySelectorAll('.rv').forEach(b=>b.onclick=async()=>{await db.collection('vip').doc(b.dataset.id).delete();toast('أُلغي الاشتراك')});
+}
+async function up(file,st){
+  if(!assets)throw new Error('الرفع غير متاح');
+  if(st)st.textContent='جارٍ الرفع…';
+  const r=await assets.upload(file);if(st)st.textContent='';return r.url;
+}
+async function addTitle(e){
+  e.preventDefault();const f=e.target,st=$('#st');$('#sv').disabled=true;
+  try{
+    let cover='';if(f.coverFile.files[0])cover=await up(f.coverFile.files[0],st);
+    const id='t'+Date.now().toString(36);
+    await db.collection('titles').doc(id).set({title:f.title.value.trim(),type:f.type.value,desc:f.desc.value.trim(),cover,vip:f.vip.checked,free:+f.free.value||0,eps:[],ts:Date.now()});
+    toast('تم النشر');
+  }catch(x){st.textContent='فشل: '+(x.message||'خطأ')}
+  $('#sv').disabled=false;
+}
+async function addEp(id,it){
+  const file=it.querySelector('.vf').files[0],link=it.querySelector('.vu').value.trim();
+  const t=titles.find(x=>x.id===id);let url=link;
+  try{
+    if(file){toast('جارٍ رفع الفيديو…');url=await up(file)}
+    if(!/^(https:|\/_blob\/)/.test(url))return toast('اختر ملفاً أو رابط https');
+    await db.collection('titles').doc(id).update({eps:[...(t.eps||[]),{url}]});toast('أُضيفت الحلقة');
+  }catch(x){toast('فشل: '+(x.message||'خطأ'))}
+}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+init();
+</script>
+</body>
+</html>
